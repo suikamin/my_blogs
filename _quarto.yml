@@ -8,12 +8,10 @@ website:
   navbar:
     right:
       - text: "Home"
-        href: https://ctfdemanabu.com
+        href: https://nikodehyakuen.com
       - about.qmd
       - icon: github
         href: https://github.com/suikamin
-      - icon: bluesky
-        href: https://bsky.app/
       
 format:
   html:
