@@ -2,7 +2,7 @@
 title: TypeScriptの型システムにおけるチューリング完全性と非停止性プログラム
 subtitle: AdventCalender
 author: suikamin@github
-date: "2026-11-18"
+date: "2026-12-8"
 lang: ja
 categories: [adventcalendar]
 ---
