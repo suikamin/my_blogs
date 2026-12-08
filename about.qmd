@@ -4,9 +4,10 @@ image: auther_icon.jpg
 about:
   template: jolla
   links:
-    - icon: chrome
+    - icon: rss
       text: Links
-      href: https://suikamin.github.io/links
+      href: https://nikodehyakuen.com
+
 
 ---
 nikodehyakuenです。\
