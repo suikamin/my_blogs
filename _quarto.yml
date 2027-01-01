@@ -30,7 +30,7 @@ format:
     theme:
       light: default
       dark: darkly
-    css: style.css
+    css: styles.css
     include-in-header:
       - text: |
           <meta name="color-scheme" content="light dark">
