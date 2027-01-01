@@ -4,11 +4,15 @@ image: auther_icon.jpg
 about:
   template: jolla
   links:
-    - icon: rss
-      text: Links
-      href: https://nikodehyakuen.com
-
-
+    - text: Homepage
+      href: /
+    - icon: github
+      href: https://github.com/suikamin
+    - icon: bluesky
+      href: https://bsky.app/profile/suikamin.com
 ---
-nikodehyakuenです。\
-日常で思ったこと、気になったことをブログにしていきます。
+
+### :. suikamin .:
+
+CS Undergraduate \
+Computer Security & Network Infrastructure

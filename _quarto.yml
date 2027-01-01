@@ -2,20 +2,26 @@ project:
   type: website
 
 website:
-  description: "nikodehyakuenのblog: 日常で思ったこと、気になったことをブログにしていきます。"
-  site-url: https://blog.nikodehyakuen.com # you must change this appropriately for RSS feeds to work properly
-  title: "nikodehyakuenのblog"
+  description: "suikamin blog: Computer Security & Network Infrastructure"
+  site-url: https://blog.suikamin.com # you must change this appropriately for RSS feeds to work properly
+  title: "suikamin blog"
+  page-footer:
+    center:
+      - text: "&copy; 2027 suikamin"
   navbar:
-    right:
-      - text: "Home"
-        href: https://nikodehyakuen.com
-      - about.qmd
+    left:
       - icon: github
         href: https://github.com/suikamin
+      - icon: bluesky
+        href: https://bsky.app/profile/suikamin.com
+    right:
+      - text: Home
+        href: /
+      - about.qmd
 
 format:
   html:
     theme:
-      light: cosmo
+      light: default
       dark: darkly
     css: styles.css

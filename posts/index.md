@@ -1,6 +1,6 @@
 ---
 title: "First commit: blog"
-author: "nikodehyakuen"
+author: "suikamin"
 date: "2026-10-11"
 categories: [news]
 ---
