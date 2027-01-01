@@ -18,14 +18,12 @@ website:
     center:
       - text: "Top"
         href: "javascript:window.scrollTo({top: 0, behavior: 'smooth'});"
+
   navbar:
     right:
-      - icon: house-door
-        text: Home
+      - text: Home
         href: /
-      - icon: person-circle
-        text: About
-        href: /about.html
+      - about.qmd
 
 format:
   html:
