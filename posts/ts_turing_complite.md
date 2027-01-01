@@ -4,7 +4,7 @@ subtitle: AdventCalender
 author: suikamin
 date: "2026-12-10"
 lang: ja
-categories: [adventcalendar]
+categories: [Web]
 ---
 
 この記事は、12/10にアドベントカレンダ―として公開した[記事](https://github.com/CLPWN/AdventCalendar2026)を転載したものです。

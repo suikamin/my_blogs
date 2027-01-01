@@ -2,7 +2,7 @@
 title: "First commit: blog"
 author: "suikamin"
 date: "2026-10-11"
-categories: [news]
+categories: [News]
 ---
 
 どうも。nikodehyakuenです。

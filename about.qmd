@@ -4,11 +4,11 @@ image: auther_icon.jpg
 about:
   template: jolla
   links:
-    - text: Homepage
+    - text: HP
       href: /
-    - icon: github
+    - text: GitHub
       href: https://github.com/suikamin
-    - icon: bluesky
+    - text: Bluesky
       href: https://bsky.app/profile/suikamin.com
 ---
 

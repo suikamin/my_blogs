@@ -4,7 +4,7 @@ subtitle: インターネット史に残る大事件
 author: suikamin
 date: "2026-10-22"
 lang: ja
-categories: [news]
+categories: [News, Web]
 ---
 
 # 何が起こった？

@@ -4,7 +4,7 @@ subtitle: "物理サーバー・OSからLAMP、Nginx、レンダラー、CSR/SSR
 author: "suikamin"
 date: "2026-10-20"
 lang: ja
-categories: [explanation]
+categories: [Web, AI]
 ---
 
 # 制作依頼
