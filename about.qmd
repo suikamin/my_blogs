@@ -3,13 +3,6 @@ title: "About"
 image: auther_icon.jpg
 about:
   template: jolla
-  links:
-    - text: HP
-      href: /
-    - text: GitHub
-      href: https://github.com/suikamin
-    - text: Bluesky
-      href: https://bsky.app/profile/suikamin.com
 ---
 
 ### :. suikamin .:

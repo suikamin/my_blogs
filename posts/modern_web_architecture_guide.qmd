@@ -8,7 +8,8 @@ categories: [Web, AI]
 ---
 
 # 制作依頼
-現代におけるWebサーバーについて整理したいと思い、折角Gemini AI Proに加入しているのでこの前使えるようになったGemini 4 Argonで解説記事を書いてもらった。 \
+現代におけるWebサーバーについて整理したいと思い、この前使えるようになったGemini 4 Argonで解説記事を書いてもらった。
+
 かなり勉強になったので、共有する。 \
 以下に、プロンプトを載せる。 \
 
@@ -44,10 +45,10 @@ Gemini flash 3.8
 また、カスタム指示には以下を登録している。
 
 ```planetext
-【Antigravityプロンプト生成ルール】 
-「Antigravityに［○○］についての解説（または書籍等）を作成させるプロンプト」を求められた際は、出力制限を回避するため以下の自律反復仕様でプロンプトを構築・提示すること。 
+【Antigravityプロンプト生成ルール】
+「Antigravityに［○○］についての解説（または書籍等）を作成させるプロンプト」を求められた際は、出力制限を回避するため以下の自律反復仕様でプロンプトを構築・提示すること。
 1. 構成管理：章・節・文字数・パス・状態（pending/completed）を持つoutline.jsonをまず生成。
-2. 自律反復：追加指示を待たず、pendingの章を個別mdファイルへ詳細に順次執筆・保存し、completedへ更新するループを組む。 
+2. 自律反復：追加指示を待たず、pendingの章を個別mdファイルへ詳細に順次執筆・保存し、completedへ更新するループを組む。
 3. 最終統合：全章完了後に1ファイルへ結合し集計・報告。
 4. コピペ可能な形式で提示。
 ```
@@ -138,7 +139,7 @@ Gemini flash 3.8
 
 この手のやり方で解説記事を書いてもらう上で大事なことは、章分けと内容の生成は分けることだと考えている。 \
 そのために、GeminiチャットとAntigravityを使い分けている。\
-適切に章を与えてあげると、段違いに良い文章が出来上がる。そこの部分は自分で考えてもよし、それこそチャットと対話しながら、どのような章分けにすると効率よく理解できる文章構成になるかを組み立てていくもよし、そこが一番大事な部分であろう。 
+適切に章を与えてあげると、段違いに良い文章が出来上がる。そこの部分は自分で考えてもよし、それこそチャットと対話しながら、どのような章分けにすると効率よく理解できる文章構成になるかを組み立てていくもよし、そこが一番大事な部分であろう。
 
 Gemini 4 Argonにおいては、一度の出力制限がが100万トークンに上がったという話を聞いたことがあるので、別に章分けしてファイルに保存、.jsonで管理という回りくどいやり方をする必要はないのかもしれないが、コンテクストの引継ぎなどではかなり有利に働くのではないかと思った。
 
@@ -502,7 +503,7 @@ flowchart TB
 
     subgraph ApacheHost["LAMPサーバー (Apache prefork + mod_php)"]
         Master["Apache 親プロセス (Master / root)\nポート80監視・子プロセス管理"]
-        
+
         subgraph WorkerPool["事前にforkされた子プロセスプール (Worker Processes)"]
             W1["Apache 子プロセス #1\n[内蔵: mod_php ランタイム]\nメモリ消費: 約30〜60MB"]
             W2["Apache 子プロセス #2\n[内蔵: mod_php ランタイム]\nメモリ消費: 約30〜60MB"]
@@ -634,7 +635,7 @@ flowchart LR
 Nginxはそれ自体にPHPなどのスクリプト実行エンジンを内蔵しない（`mod_php` のような仕組みを持たない）。その代わり、以下のように責務を明確に分離するアーキテクチャを普及させた。
 
 ```
-[クライアント] 
+[クライアント]
    │ (低速なインターネット回線・大量の同時接続・TLS終端・静的ファイル配信)
    ▼
 [Nginx (リバースプロキシ / Webサーバー)]  <-- 1万接続をepollで余裕で受け止める防波堤
@@ -817,7 +818,7 @@ Node.jsはシングルスレッドのイベントループであるため、「I
    * `/var/www/html/.htaccess`
    * `/var/www/html/assets/.htaccess`
    * `/var/www/html/assets/images/.htaccess`
-   
+
    1ページに50個の画像やCSSがあれば、1回のページ表示で数百回の無駄なファイルシステム検索が走る。これがディスクI/OとVFS（仮想ファイルシステム）ロックの競合を引き起こす。
 2. **プロセス／スレッドあたりのメモリフットプリント**：
    特に第2章で述べた `prefork` + `mod_php` 構成が残っている環境では、数KBの画像を返すためだけに数十MBのプロセスが割り当てられるため、静的ファイルのリクエスト数が増えるだけで簡単にメモリ上限に達してしまう。
@@ -885,7 +886,7 @@ flowchart TB
     subgraph NodeProcess["Node.js プロセス (シングルスレッド V8 + libuv)"]
         EventLoop["メイン・イベントループ (Single Thread)\nAPIルーティング / JSONシリアライズ / SSR計算"]
         V8Heap["V8 ヒープメモリ (User Space Buffer)\n※GC (ガベージコレクション) の管理対象"]
-        
+
         subgraph ThreadPool["libuv ワーカースレッドプール (デフォルト4スレッドのみ!)"]
             T1["Thread #1 (fs.read 実行中)"]
             T2["Thread #2 (fs.read 実行中)"]
@@ -1148,7 +1149,7 @@ function CartView({ items, totalPrice, onAddItem }) {
 ```{mermaid}
 flowchart TB
     StateChange["1. 状態 (State) の変更発生\nitems.push(newItem)"]
-    
+
     subgraph MemorySpace["JavaScript メモリ空間 (超高速な軽量オブジェクト操作)"]
         RenderFunc["2. コンポーネント関数の再実行\n新しい仮想DOMツリー (New VDOM) を生成"]
         OldVDOM["前回の仮想DOMツリー\n(Old VDOM)"]
@@ -1598,17 +1599,17 @@ Vercel、Netlify、AWS Lambda、Google Cloud Run（最小インスタンス0設�
 ```{mermaid}
 flowchart TD
     Start["新規Webシステム / リニューアルのアーキテクチャ選定"] --> Q1{"ユーザーごとに異なる\n動的データや認証が必要か？"}
-    
+
     Q1 -->|"No (全員に同じ内容を表示)\nコーポレート / LP / ブログ / ドキュメント"| Choice_SSG["【最適解：SSG + エッジCDN】\nAstro / Next.js (Static Export) + Cloudflare Pages / S3\n(コスト: ほぼ0円、速度・SEO・安全性: 最強)"]
-    
+
     Q1 -->|"Yes (Webアプリ / EC / SaaS)"| Q2{"公開ページのSEOや\nSNSシェア時のOGPが重要か？"}
-    
+
     Q2 -->|"No (ログイン必須のツール)\nSaaS管理画面 / 社内業務システム / B2B"| Choice_CSR_API["【最適解：CSR (SPA) + APIサーバー】\nフロント: Vite (React/Vue) をCDNから静的配信\nバックエンド: Go / Node.js / Rails 等のAPIサーバー\n(フロントのサーバー負荷ゼロ、開発の分離が明快)"]
-    
+
     Q2 -->|"Yes (検索流入・SNS拡散が命)\nECサイト / C2Cマーケット / 公開メディア"| Q3{"ページの更新頻度と\nパーソナライズ性は？"}
-    
+
     Q3 -->|"商品・記事単位で共通内容が多い\n(数分〜数시간単位の更新で許容)"| Choice_ISR["【最適解：ISR / キャッシュ付きSSR】\nNext.js / Nuxt + エッジCDNキャッシュ\n(99%のリクエストを静的キャッシュで返しコスト最小化)"]
-    
+
     Q3 -->|"毎秒変わる / 完全に1人ひとり別内容\n(リアルタイムSNSタイムライン等)"| Choice_SSR["【最適解：フルSSR + コンテナ基盤】\nStreaming SSR / RSC (ECS / Cloud Run) + Redisキャッシュ\n(高いUXとSEOを両立、インフラ予算を確保して運用)"]
 ```
 
@@ -1966,7 +1967,7 @@ flowchart TB
     subgraph RDBMS["RDBMS 内部アーキテクチャ (PostgreSQL / MySQL InnoDB)"]
         ConnMgr["コネクション管理・スレッド/プロセスプール"]
         ParserOpt["SQLパーサー & クエリオプティマイザ (実行計画生成)"]
-        
+
         subgraph MemoryArea["メモリ領域 (RAM: 物理メモリの70〜80%を割り当て)"]
             BufferPool["バッファプール (Buffer Pool / Shared Buffers)\n[データページ & B+Treeインデックスのキャッシュ / MVCC管理]"]
             LogBuffer["WALバッファ / Redo Log Buffer"]
@@ -2179,7 +2180,7 @@ flowchart TB
         AppProc["API / SSR プロセス (Node.js / PHP)\n⚡ 画像変換やSSRでメモリ暴走!"]
         BatchProc["深夜集計バッチ (Python)\n⚡ CPU 100% 占有 & ログ大量出力!"]
         DBProc[("MySQL / PostgreSQL プロセス\n[Buffer Pool でメモリ 6GB 確保中]")]
-        
+
         subgraph SharedOS["共有された単一の Linux カーネル & ファイルシステム"]
             OOM["💀 OOM Killer (メモリ枯渇時に最大メモリ消費プロセスを処刑)"]
             RootFS["共有ディスク (/) : ログ肥大化で空き容量 0 Byte!"]
@@ -2430,7 +2431,7 @@ volumes:
 ```{mermaid}
 flowchart LR
     User["クライアント\n(Browser)"]
-    
+
     subgraph L1["Layer 1: クライアント"]
         BrowserCache["ブラウザキャッシュ\n(Memory / Disk)\n[遅延: 0ms]"]
     end
@@ -2443,9 +2444,9 @@ flowchart LR
         subgraph L3["Layer 3: Web層"]
             RevProxy["リバースプロキシキャッシュ\n(Nginx proxy_cache / Varnish)\n[遅延: 1ms未満]"]
         end
-        
+
         APIServer["API / SSR サーバー\n(Node.js / Go)"]
-        
+
         subgraph L4["Layer 4: データキャッシュ層"]
             Redis[("インメモリ KVS\n(Redis / Memcached)\n[遅延: 0.2〜1ms]")]
         end
@@ -2570,11 +2571,11 @@ flowchart TB
         A_JP["日本のユーザー"]
         A_UK["イギリスのユーザー"]
         A_US["アメリカのユーザー"]
-        
+
         Edge_TK["東京エッジ PoP\n(同じIP: 104.16.x.x)"]
         Edge_LD["ロンドンエッジ PoP\n(同じIP: 104.16.x.x)"]
         Edge_NY["ニューヨークエッジ PoP\n(同じIP: 104.16.x.x)"]
-        
+
         Origin_Protected["保護されたオリジンサーバー (東京)\n※キャッシュミス時のみ高速バックボーン経由で通信"]
 
         A_JP ==>|"5ms (最寄りPoPへ自動誘導)"| Edge_TK

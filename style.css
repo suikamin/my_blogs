@@ -1,0 +1,1078 @@
+/* ==========================================================================
+   suikamin blog — Mineral Slate & Signal Emerald
+   Scope: color theme (light/dark), color palette, fonts, and hover effects.
+   Note: Quarto's Bootstrap CSS is unlayered, so rules stay unlayered to
+   override cleanly without !important. Layout, spacing, and sizing remain
+   Quarto/Bootstrap defaults.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Color Theme & Design Tokens (Light / Dark)
+   -------------------------------------------------------------------------- */
+:root {
+  color-scheme: light dark;
+
+  /* Raw Light Palette — Cool Mineral Paper & Deep Signal Emerald */
+  --bg-light: #f7f8fa;
+  --bg-surface-light: #ffffff;
+  --bg-subtle-light: #eef1f5;
+  --bg-hover-light: #e4e9f0;
+  --banner-bg-light: #eef2f6;
+  --nav-bg-light: color-mix(in oklab, #f7f8fa 92%, transparent);
+  --border-light: #d6dde6;
+  --border-strong-light: #7c899c;
+  --text-light: #141923;
+  --text-secondary-light: #333d4d;
+  --text-muted-light: #556275;
+  --accent-light: #0b755b;
+  --accent-hover-light: #075743;
+  --code-bg-light: #eef1f5;
+  --code-inline-bg-light: #e6ecf2;
+  --code-inline-text-light: #085b47;
+  --scrollbar-track-light: #eef1f5;
+  --scrollbar-thumb-light: #707d91;
+  --overlay-scrim-light: color-mix(in oklab, black 42%, transparent);
+  --toggler-icon-light: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23141923' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+
+  /* Raw Dark Palette — Obsidian Slate & Signal Mint-Emerald */
+  --bg-dark: #0f131a;
+  --bg-surface-dark: #161c26;
+  --bg-subtle-dark: #18202c;
+  --bg-hover-dark: #202a3a;
+  --banner-bg-dark: #141a24;
+  --nav-bg-dark: color-mix(in oklab, #0f131a 92%, transparent);
+  --border-dark: #283345;
+  --border-strong-dark: #5c6d85;
+  --text-dark: #edf2f7;
+  --text-secondary-dark: #c5cfdc;
+  --text-muted-dark: #8d9bb0;
+  --accent-dark: #38d39f;
+  --accent-hover-dark: #6be4ba;
+  --code-bg-dark: #151b24;
+  --code-inline-bg-dark: #1c2633;
+  --code-inline-text-dark: #5ee4b5;
+  --scrollbar-track-dark: #151b24;
+  --scrollbar-thumb-dark: #6c7c93;
+  --overlay-scrim-dark: color-mix(in oklab, black 64%, transparent);
+  --toggler-icon-dark: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23edf2f7' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+
+  /* Font Stacks */
+  --font-sans: "Inter", "Zen Kaku Gothic New", "Hiragino Sans",
+    "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --font-heading: "Inter", "Zen Kaku Gothic New", "Hiragino Sans",
+    "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo,
+    Consolas, monospace;
+
+  /* Motion Tokens */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+
+  /* Semantic Theme Tokens (Light defaults + fallback) */
+  --theme-bg: var(--bg-light);
+  --theme-bg-surface: var(--bg-surface-light);
+  --theme-bg-subtle: var(--bg-subtle-light);
+  --theme-bg-hover: var(--bg-hover-light);
+  --theme-banner-bg: var(--banner-bg-light);
+  --theme-nav-bg: var(--nav-bg-light);
+  --theme-border: var(--border-light);
+  --theme-border-strong: var(--border-strong-light);
+  --theme-text: var(--text-light);
+  --theme-text-secondary: var(--text-secondary-light);
+  --theme-text-muted: var(--text-muted-light);
+  --theme-accent: var(--accent-light);
+  --theme-accent-hover: var(--accent-hover-light);
+  --theme-accent-soft: color-mix(in oklab, var(--theme-accent) 11%, transparent);
+  --theme-accent-border: color-mix(in oklab, var(--theme-accent) 38%, transparent);
+  --theme-code-bg: var(--code-bg-light);
+  --theme-code-inline-bg: var(--code-inline-bg-light);
+  --theme-code-inline-text: var(--code-inline-text-light);
+  --theme-scrollbar-track: var(--scrollbar-track-light);
+  --theme-scrollbar-thumb: var(--scrollbar-thumb-light);
+  --theme-overlay-scrim: var(--overlay-scrim-light);
+  --theme-toggler-icon: var(--toggler-icon-light);
+
+  @media (prefers-color-scheme: dark) {
+    --theme-bg: var(--bg-dark);
+    --theme-bg-surface: var(--bg-surface-dark);
+    --theme-bg-subtle: var(--bg-subtle-dark);
+    --theme-bg-hover: var(--bg-hover-dark);
+    --theme-banner-bg: var(--banner-bg-dark);
+    --theme-nav-bg: var(--nav-bg-dark);
+    --theme-border: var(--border-dark);
+    --theme-border-strong: var(--border-strong-dark);
+    --theme-text: var(--text-dark);
+    --theme-text-secondary: var(--text-secondary-dark);
+    --theme-text-muted: var(--text-muted-dark);
+    --theme-accent: var(--accent-dark);
+    --theme-accent-hover: var(--accent-hover-dark);
+    --theme-accent-soft: color-mix(in oklab, var(--theme-accent) 15%, transparent);
+    --theme-code-bg: var(--code-bg-dark);
+    --theme-code-inline-bg: var(--code-inline-bg-dark);
+    --theme-code-inline-text: var(--code-inline-text-dark);
+    --theme-scrollbar-track: var(--scrollbar-track-dark);
+    --theme-scrollbar-thumb: var(--scrollbar-thumb-dark);
+    --theme-overlay-scrim: var(--overlay-scrim-dark);
+    --theme-toggler-icon: var(--toggler-icon-dark);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --theme-bg: light-dark(var(--bg-light), var(--bg-dark));
+    --theme-bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+    --theme-bg-subtle: light-dark(var(--bg-subtle-light), var(--bg-subtle-dark));
+    --theme-bg-hover: light-dark(var(--bg-hover-light), var(--bg-hover-dark));
+    --theme-banner-bg: light-dark(var(--banner-bg-light), var(--banner-bg-dark));
+    --theme-nav-bg: light-dark(var(--nav-bg-light), var(--nav-bg-dark));
+    --theme-border: light-dark(var(--border-light), var(--border-dark));
+    --theme-border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+    --theme-text: light-dark(var(--text-light), var(--text-dark));
+    --theme-text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+    --theme-text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+    --theme-accent: light-dark(var(--accent-light), var(--accent-dark));
+    --theme-accent-hover: light-dark(var(--accent-hover-light), var(--accent-hover-dark));
+    --theme-code-bg: light-dark(var(--code-bg-light), var(--code-bg-dark));
+    --theme-code-inline-bg: light-dark(var(--code-inline-bg-light), var(--code-inline-bg-dark));
+    --theme-code-inline-text: light-dark(var(--code-inline-text-light), var(--code-inline-text-dark));
+    --theme-scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
+    --theme-scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
+    --theme-overlay-scrim: light-dark(var(--overlay-scrim-light), var(--overlay-scrim-dark));
+  }
+
+  /* Native UI Theming */
+  accent-color: var(--theme-accent);
+  scrollbar-color: var(--theme-scrollbar-thumb) var(--theme-scrollbar-track);
+}
+
+:root:has(body.quarto-light) {
+  color-scheme: light;
+  --theme-scrollbar-track: var(--scrollbar-track-light);
+  --theme-scrollbar-thumb: var(--scrollbar-thumb-light);
+  --theme-accent: var(--accent-light);
+}
+
+:root:has(body.quarto-dark) {
+  color-scheme: dark;
+  --theme-scrollbar-track: var(--scrollbar-track-dark);
+  --theme-scrollbar-thumb: var(--scrollbar-thumb-dark);
+  --theme-accent: var(--accent-dark);
+}
+
+body.quarto-light {
+  color-scheme: light;
+
+  --theme-bg: var(--bg-light);
+  --theme-bg-surface: var(--bg-surface-light);
+  --theme-bg-subtle: var(--bg-subtle-light);
+  --theme-bg-hover: var(--bg-hover-light);
+  --theme-banner-bg: var(--banner-bg-light);
+  --theme-nav-bg: var(--nav-bg-light);
+  --theme-border: var(--border-light);
+  --theme-border-strong: var(--border-strong-light);
+  --theme-text: var(--text-light);
+  --theme-text-secondary: var(--text-secondary-light);
+  --theme-text-muted: var(--text-muted-light);
+  --theme-accent: var(--accent-light);
+  --theme-accent-hover: var(--accent-hover-light);
+  --theme-accent-soft: color-mix(in oklab, var(--theme-accent) 11%, transparent);
+  --theme-accent-border: color-mix(in oklab, var(--theme-accent) 38%, transparent);
+  --theme-code-bg: var(--code-bg-light);
+  --theme-code-inline-bg: var(--code-inline-bg-light);
+  --theme-code-inline-text: var(--code-inline-text-light);
+  --theme-scrollbar-track: var(--scrollbar-track-light);
+  --theme-scrollbar-thumb: var(--scrollbar-thumb-light);
+  --theme-overlay-scrim: var(--overlay-scrim-light);
+  --theme-toggler-icon: var(--toggler-icon-light);
+
+  /* Align Bootstrap variables */
+  --bs-body-bg: var(--theme-bg);
+  --bs-body-color: var(--theme-text);
+  --bs-secondary-color: var(--theme-text-muted);
+  --bs-emphasis-color: var(--theme-text);
+  --bs-border-color: var(--theme-border);
+  --bs-tertiary-bg: var(--theme-bg-subtle);
+  --bs-link-color: var(--theme-accent);
+  --bs-link-hover-color: var(--theme-accent-hover);
+  --bs-code-color: var(--theme-code-inline-text);
+  --bs-body-font-family: var(--font-sans);
+  --bs-font-monospace: var(--font-mono);
+}
+
+body.quarto-dark {
+  color-scheme: dark;
+
+  --theme-bg: var(--bg-dark);
+  --theme-bg-surface: var(--bg-surface-dark);
+  --theme-bg-subtle: var(--bg-subtle-dark);
+  --theme-bg-hover: var(--bg-hover-dark);
+  --theme-banner-bg: var(--banner-bg-dark);
+  --theme-nav-bg: var(--nav-bg-dark);
+  --theme-border: var(--border-dark);
+  --theme-border-strong: var(--border-strong-dark);
+  --theme-text: var(--text-dark);
+  --theme-text-secondary: var(--text-secondary-dark);
+  --theme-text-muted: var(--text-muted-dark);
+  --theme-accent: var(--accent-dark);
+  --theme-accent-hover: var(--accent-hover-dark);
+  --theme-accent-soft: color-mix(in oklab, var(--theme-accent) 15%, transparent);
+  --theme-accent-border: color-mix(in oklab, var(--theme-accent) 38%, transparent);
+  --theme-code-bg: var(--code-bg-dark);
+  --theme-code-inline-bg: var(--code-inline-bg-dark);
+  --theme-code-inline-text: var(--code-inline-text-dark);
+  --theme-scrollbar-track: var(--scrollbar-track-dark);
+  --theme-scrollbar-thumb: var(--scrollbar-thumb-dark);
+  --theme-overlay-scrim: var(--overlay-scrim-dark);
+  --theme-toggler-icon: var(--toggler-icon-dark);
+
+  /* Align Bootstrap variables */
+  --bs-body-bg: var(--theme-bg);
+  --bs-body-color: var(--theme-text);
+  --bs-secondary-color: var(--theme-text-muted);
+  --bs-emphasis-color: var(--theme-text);
+  --bs-border-color: var(--theme-border);
+  --bs-tertiary-bg: var(--theme-bg-subtle);
+  --bs-link-color: var(--theme-accent);
+  --bs-link-hover-color: var(--theme-accent-hover);
+  --bs-code-color: var(--theme-code-inline-text);
+  --bs-body-font-family: var(--font-sans);
+  --bs-font-monospace: var(--font-mono);
+}
+
+@supports not (scrollbar-color: auto) {
+  :root::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  :root::-webkit-scrollbar-thumb {
+    background: var(--theme-scrollbar-thumb);
+  }
+
+  :root::-webkit-scrollbar-track {
+    background: var(--theme-scrollbar-track);
+  }
+}
+
+::selection {
+  background-color: color-mix(in oklab, var(--theme-accent) 24%, transparent);
+  color: var(--theme-text);
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex], .category, .listing-category):focus-visible {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Typography & Fonts
+   -------------------------------------------------------------------------- */
+body {
+  background-color: var(--theme-bg);
+  color: var(--theme-text);
+  font-family: var(--font-sans);
+  font-size-adjust: from-font;
+  line-height: 1.8;
+  text-rendering: optimizeLegibility;
+}
+
+@supports not (font-size-adjust: from-font) {
+  main.content :not(pre) > code {
+    font-size: 0.875em;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+.navbar-title,
+.listing-title {
+  font-family: var(--font-heading);
+  font-feature-settings: "palt" 1;
+}
+
+h1,
+h2,
+h3,
+h4,
+th {
+  text-wrap: balance;
+}
+
+p,
+blockquote {
+  text-wrap: pretty;
+}
+
+code,
+kbd,
+samp,
+pre,
+div.sourceCode pre.sourceCode,
+.quarto-about-jolla main.content h3 {
+  font-family: var(--font-mono);
+}
+
+div.quarto-post .metadata {
+  font-family: var(--font-sans);
+}
+
+.listing-date,
+.quarto-category-count,
+.quarto-title-meta-contents {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   3. Color Palette Application Across Quarto Surfaces
+   -------------------------------------------------------------------------- */
+
+/* Navbar */
+#quarto-header .navbar {
+  --bs-navbar-color: var(--theme-text-muted);
+  --bs-navbar-hover-color: var(--theme-accent);
+  --bs-navbar-active-color: var(--theme-accent);
+  --bs-navbar-brand-color: var(--theme-text);
+  --bs-navbar-brand-hover-color: var(--theme-accent);
+  --bs-navbar-toggler-border-color: var(--theme-border-strong);
+  --bs-navbar-toggler-icon-bg: var(--theme-toggler-icon);
+
+  background-color: var(--theme-nav-bg);
+  background-image: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--theme-border);
+  color: var(--theme-text);
+}
+
+#quarto-header .navbar .navbar-brand {
+  color: var(--theme-text);
+}
+
+#quarto-header .navbar .navbar-nav .nav-link {
+  color: var(--theme-text-muted);
+}
+
+#quarto-header .navbar .navbar-nav .nav-link.active {
+  color: var(--theme-accent);
+  box-shadow: inset 0 -2px 0 var(--theme-accent);
+}
+
+#quarto-header .navbar .navbar-toggler {
+  color: var(--theme-text);
+  border-color: var(--theme-border-strong);
+}
+
+#quarto-header .navbar .navbar-toggler-icon {
+  background-image: var(--theme-toggler-icon);
+}
+
+#quarto-header #quarto-search .aa-DetachedSearchButton {
+  background-color: transparent;
+  color: var(--theme-text-muted);
+}
+
+#quarto-header #quarto-search .aa-DetachedSearchButton .aa-DetachedSearchButtonIcon,
+#quarto-header #quarto-search .aa-DetachedSearchButton .aa-DetachedSearchButtonIcon .aa-SubmitIcon,
+#quarto-header #quarto-search.type-overlay .aa-Autocomplete svg.aa-SubmitIcon,
+#quarto-header #quarto-search.type-overlay .aa-Autocomplete .aa-Form .aa-Label svg,
+#quarto-header #quarto-search.type-overlay .aa-Autocomplete .aa-Form .aa-LoadingIndicator svg {
+  color: currentColor;
+}
+
+/* Color scheme toggle: moon (light) / sun (dark) via CSS mask */
+#quarto-header .quarto-color-scheme-toggle {
+  color: var(--theme-text-muted);
+}
+
+body.quarto-light #quarto-header .quarto-color-scheme-toggle .bi::before,
+body.quarto-light #quarto-header .quarto-color-scheme-toggle:not(.alternate) .bi::before,
+body.quarto-light #quarto-header .quarto-color-scheme-toggle.alternate .bi::before,
+body.quarto-dark #quarto-header .quarto-color-scheme-toggle .bi::before,
+body.quarto-dark #quarto-header .quarto-color-scheme-toggle:not(.alternate) .bi::before,
+body.quarto-dark #quarto-header .quarto-color-scheme-toggle.alternate .bi::before {
+  background-image: none;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+body.quarto-light #quarto-header .quarto-color-scheme-toggle .bi::before,
+body.quarto-light #quarto-header .quarto-color-scheme-toggle:not(.alternate) .bi::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='black' viewBox='0 0 16 16'%3e%3cpath d='M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278M4.858 1.311A7.27 7.27 0 0 0 1.025 7.71c0 4.02 3.279 7.276 7.319 7.276a7.32 7.32 0 0 0 5.205-2.162q-.506.063-1.029.063c-4.61 0-8.343-3.714-8.343-8.29 0-1.167.242-2.278.681-3.286'/%3e%3c/svg%3e");
+  mask-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='black' viewBox='0 0 16 16'%3e%3cpath d='M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278M4.858 1.311A7.27 7.27 0 0 0 1.025 7.71c0 4.02 3.279 7.276 7.319 7.276a7.32 7.32 0 0 0 5.205-2.162q-.506.063-1.029.063c-4.61 0-8.343-3.714-8.343-8.29 0-1.167.242-2.278.681-3.286'/%3e%3c/svg%3e");
+}
+
+body.quarto-dark #quarto-header .quarto-color-scheme-toggle .bi::before,
+body.quarto-dark #quarto-header .quarto-color-scheme-toggle.alternate .bi::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='black' viewBox='0 0 16 16'%3e%3cpath d='M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6m0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708'/%3e%3c/svg%3e");
+  mask-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='black' viewBox='0 0 16 16'%3e%3cpath d='M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6m0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708'/%3e%3c/svg%3e");
+}
+
+/* Title Banner & Metadata */
+.quarto-title-block .quarto-title-banner {
+  background: var(--theme-banner-bg);
+  background-color: var(--theme-banner-bg);
+  background-image: none;
+  border-bottom: 1px solid var(--theme-border);
+  color: var(--theme-text);
+}
+
+.quarto-title-block .quarto-title-banner h1.title {
+  color: var(--theme-text);
+}
+
+.quarto-title-block .quarto-title-banner .subtitle.lead {
+  color: var(--theme-text-muted);
+}
+
+.quarto-title-block .quarto-title-banner .quarto-category {
+  background-color: var(--theme-bg-surface);
+  border-color: var(--theme-border);
+  color: var(--theme-text-muted);
+  opacity: 1;
+}
+
+#title-block-header.quarto-title-block.default .quarto-title-meta-heading {
+  color: var(--theme-text-muted);
+  opacity: 1;
+}
+
+#title-block-header.quarto-title-block.default .quarto-title-meta-contents p {
+  color: var(--theme-text-secondary);
+}
+
+/* Home Listing & Categories Sidebar */
+.listing-actions-group .input-group-text,
+.listing-actions-group .form-select,
+.listing-actions-group .form-control {
+  background-color: var(--theme-bg-surface);
+  border-color: var(--theme-border-strong);
+  color: var(--theme-text);
+}
+
+.listing-actions-group .input-group-text {
+  color: var(--theme-text-muted);
+}
+
+.listing-actions-group .form-control::placeholder {
+  color: var(--theme-text-muted);
+  opacity: 0.9;
+}
+
+.listing-actions-group .form-select:focus,
+.listing-actions-group .form-control:focus {
+  background-color: var(--theme-bg-surface);
+  border-color: var(--theme-accent);
+  color: var(--theme-text);
+  box-shadow: 0 0 0 3px var(--theme-accent-soft);
+}
+
+div.quarto-post {
+  border-bottom-color: var(--theme-border);
+}
+
+div.quarto-post .metadata,
+div.quarto-post .metadata a {
+  color: var(--theme-text-muted);
+}
+
+div.quarto-post .body h3.listing-title a {
+  color: var(--theme-text);
+}
+
+div.quarto-post .body .listing-subtitle,
+div.quarto-post .body .listing-subtitle a {
+  color: var(--theme-text-muted);
+}
+
+div.quarto-post .body .listing-description,
+div.quarto-post .body .listing-description a {
+  color: var(--theme-text-secondary);
+}
+
+div.quarto-post .listing-categories .listing-category {
+  background-color: var(--theme-bg-subtle);
+  border-color: var(--theme-border);
+  color: var(--theme-text-muted);
+}
+
+#quarto-margin-sidebar .quarto-listing-category-title {
+  color: var(--theme-text-muted);
+}
+
+#quarto-margin-sidebar .quarto-listing-category .category {
+  color: var(--theme-text-secondary);
+}
+
+#quarto-margin-sidebar .quarto-listing-category .category.active {
+  background-color: var(--theme-accent-soft);
+  color: var(--theme-accent);
+}
+
+#quarto-margin-sidebar .quarto-listing-category .quarto-category-count {
+  color: var(--theme-text-muted);
+}
+
+/* Article Content */
+main.content h1,
+main.content h2,
+main.content h3,
+main.content h4,
+main.content strong {
+  color: var(--theme-text);
+}
+
+main.content p,
+main.content ul,
+main.content ol {
+  color: var(--theme-text-secondary);
+}
+
+main.content li::marker,
+main.content figcaption,
+main.content .figure-caption {
+  color: var(--theme-text-muted);
+}
+
+main.content hr {
+  border-color: var(--theme-border);
+}
+
+main.content a:not(.no-external):not(.anchorjs-link):not(.about-link) {
+  color: var(--theme-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--theme-accent-border);
+}
+
+.anchorjs-link {
+  color: var(--theme-text-muted);
+}
+
+main.content :not(pre) > code {
+  background-color: var(--theme-code-inline-bg);
+  color: var(--theme-code-inline-text);
+}
+
+div.sourceCode,
+main.content pre:not(.sourceCode):not(.mermaid) {
+  background-color: var(--theme-code-bg);
+  border-color: var(--theme-border);
+}
+
+div.sourceCode pre.sourceCode {
+  background-color: transparent;
+}
+
+.code-copy-button {
+  color: var(--theme-text-muted);
+}
+
+main.content blockquote,
+main.content blockquote.blockquote {
+  background-color: var(--theme-bg-subtle);
+  border-left-color: var(--theme-accent);
+  color: var(--theme-text-secondary);
+}
+
+main.content table.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--theme-text-secondary);
+  --bs-table-border-color: var(--theme-border);
+  --bs-table-hover-bg: var(--theme-bg-hover);
+  --bs-table-striped-bg: var(--theme-bg-subtle);
+  color: var(--theme-text-secondary);
+}
+
+main.content table.table thead th {
+  background-color: var(--theme-bg-subtle);
+  color: var(--theme-text);
+}
+
+/* About Page */
+.quarto-about-jolla header#title-block-header .title {
+  color: var(--theme-text);
+}
+
+.quarto-about-jolla main.content h3 {
+  color: var(--theme-accent);
+}
+
+.quarto-about-jolla main.content p {
+  color: var(--theme-text-muted);
+}
+
+.quarto-about-jolla .about-sep {
+  border-color: var(--theme-border);
+}
+
+.quarto-about-jolla .about-link {
+  color: var(--theme-text-secondary);
+  border-color: var(--theme-border);
+}
+
+/* Footer */
+footer.footer {
+  background-color: var(--theme-bg);
+  border-top: 1px solid var(--theme-border);
+  color: var(--theme-text-muted);
+}
+
+footer.footer .nav-footer {
+  background-color: var(--theme-bg);
+  border-top-color: transparent;
+  color: var(--theme-text-muted);
+}
+
+footer.footer .nav-footer-contents,
+footer.footer .nav-footer a {
+  color: var(--theme-text-muted);
+}
+
+/* Search Overlay */
+body .aa-DetachedOverlay {
+  background-color: var(--theme-overlay-scrim);
+}
+
+.aa-DetachedOverlay .aa-DetachedContainer,
+.aa-DetachedOverlay .aa-DetachedFormContainer,
+.aa-DetachedOverlay .aa-DetachedContainer .aa-Panel,
+#quarto-search-results .aa-Panel {
+  background-color: var(--theme-bg-surface);
+  border-color: var(--theme-border);
+  color: var(--theme-text);
+}
+
+.aa-DetachedOverlay .aa-DetachedFormContainer .aa-Form,
+#quarto-search-results .aa-Form {
+  background-color: var(--theme-bg-subtle);
+  border-color: var(--theme-border-strong);
+  color: var(--theme-text);
+}
+
+.aa-DetachedOverlay .aa-DetachedFormContainer .aa-Form:focus-within,
+#quarto-search-results .aa-Form:focus-within {
+  border-color: var(--theme-accent);
+  box-shadow: 0 0 0 3px var(--theme-accent-soft);
+}
+
+.aa-DetachedOverlay .aa-DetachedFormContainer .aa-Form .aa-InputWrapperPrefix .aa-Label,
+.aa-DetachedOverlay .aa-DetachedFormContainer .aa-Form .aa-InputWrapperPrefix .aa-LoadingIndicator,
+.aa-DetachedOverlay .aa-DetachedFormContainer .aa-Form .aa-InputWrapperPrefix .aa-SubmitButton,
+.aa-DetachedOverlay .aa-DetachedFormContainer .aa-Form .aa-InputWrapperSuffix .aa-ClearButton,
+.aa-DetachedOverlay .aa-DetachedFormContainer .aa-Form .aa-InputWrapperSuffix .aa-CopyButton,
+.aa-DetachedOverlay .aa-DetachedCancelButton {
+  background-color: transparent;
+  color: var(--theme-text-muted);
+}
+
+.aa-DetachedOverlay .aa-DetachedFormContainer .aa-Form .aa-InputWrapperPrefix .aa-Label svg,
+.aa-DetachedOverlay .aa-DetachedFormContainer .aa-Form .aa-InputWrapperPrefix .aa-LoadingIndicator svg {
+  color: currentColor;
+  opacity: 1;
+}
+
+.aa-DetachedOverlay .aa-DetachedFormContainer .aa-Form .aa-InputWrapper .aa-Input,
+#quarto-search-results .aa-Input {
+  background-color: transparent;
+  color: var(--theme-text);
+}
+
+.aa-DetachedOverlay .aa-DetachedFormContainer .aa-Form .aa-InputWrapper .aa-Input::placeholder,
+#quarto-search-results .aa-Input::placeholder {
+  color: var(--theme-text-muted);
+  opacity: 0.9;
+}
+
+.aa-DetachedOverlay .aa-DetachedContainer .aa-SourceHeader .search-result-header,
+#quarto-search-results .aa-SourceHeader .search-result-header {
+  background-color: var(--theme-bg-subtle);
+  color: var(--theme-text-muted);
+}
+
+.aa-DetachedOverlay .aa-DetachedContainer li.aa-Item .search-result-doc:not(.document-selectable) .search-result-title-container,
+#quarto-search-results li.aa-Item .search-result-doc:not(.document-selectable) .search-result-title-container,
+.aa-DetachedOverlay .aa-DetachedContainer li.aa-Item[aria-selected="false"] .search-item,
+.aa-DetachedOverlay .aa-DetachedContainer li.aa-Item[aria-selected="false"] .search-item .search-result-section,
+.aa-DetachedOverlay .aa-DetachedContainer li.aa-Item[aria-selected="false"] .search-item .search-result-text,
+.aa-DetachedOverlay .aa-DetachedContainer li.aa-Item[aria-selected="false"] .search-item .search-result-title-container,
+.aa-DetachedOverlay .aa-DetachedContainer li.aa-Item[aria-selected="false"] .search-item .search-result-text-container,
+#quarto-search-results li.aa-Item[aria-selected="false"] .search-item,
+#quarto-search-results li.aa-Item[aria-selected="false"] .search-item .search-result-section,
+#quarto-search-results li.aa-Item[aria-selected="false"] .search-item .search-result-text,
+#quarto-search-results li.aa-Item[aria-selected="false"] .search-item .search-result-title-container,
+#quarto-search-results li.aa-Item[aria-selected="false"] .search-item .search-result-text-container {
+  background-color: var(--theme-bg-surface);
+  border-color: var(--theme-border);
+  color: var(--theme-text);
+}
+
+.aa-DetachedOverlay .aa-DetachedContainer li.aa-Item[aria-selected="false"] .search-item mark.search-match,
+#quarto-search-results li.aa-Item[aria-selected="false"] .search-item mark.search-match {
+  background-color: var(--theme-accent-soft);
+  color: var(--theme-accent);
+}
+
+.aa-DetachedOverlay .aa-DetachedContainer li.aa-Item[aria-selected="true"] .search-item,
+.aa-DetachedOverlay .aa-DetachedContainer li.aa-Item[aria-selected="true"] .search-item .search-result-section,
+.aa-DetachedOverlay .aa-DetachedContainer li.aa-Item[aria-selected="true"] .search-item .search-result-text,
+.aa-DetachedOverlay .aa-DetachedContainer li.aa-Item[aria-selected="true"] .search-item .search-result-title-container,
+.aa-DetachedOverlay .aa-DetachedContainer li.aa-Item[aria-selected="true"] .search-item .search-result-text-container,
+#quarto-search-results li.aa-Item[aria-selected="true"] .search-item,
+#quarto-search-results li.aa-Item[aria-selected="true"] .search-item .search-result-section,
+#quarto-search-results li.aa-Item[aria-selected="true"] .search-item .search-result-text,
+#quarto-search-results li.aa-Item[aria-selected="true"] .search-item .search-result-title-container,
+#quarto-search-results li.aa-Item[aria-selected="true"] .search-item .search-result-text-container {
+  background-color: var(--theme-bg-hover);
+  border-color: var(--theme-accent-border);
+  color: var(--theme-accent);
+}
+
+.aa-DetachedOverlay .aa-DetachedContainer li.aa-Item[aria-selected="true"] .search-item mark.search-match,
+#quarto-search-results li.aa-Item[aria-selected="true"] .search-item mark.search-match {
+  background-color: var(--theme-accent-soft);
+  color: var(--theme-accent);
+}
+
+/* Forced Colors (High Contrast) Mode */
+@media (forced-colors: active) {
+  body.quarto-light #quarto-header .quarto-color-scheme-toggle .bi::before,
+  body.quarto-dark #quarto-header .quarto-color-scheme-toggle .bi::before {
+    forced-color-adjust: none;
+    background-color: LinkText;
+  }
+
+  .listing-actions-group .input-group-text,
+  .listing-actions-group .form-select,
+  .listing-actions-group .form-control,
+  .quarto-title-block .quarto-title-banner .quarto-category,
+  div.quarto-post .listing-categories .listing-category,
+  .quarto-about-jolla .about-link,
+  #quarto-header .navbar .navbar-toggler,
+  .aa-DetachedOverlay .aa-DetachedContainer,
+  .aa-DetachedOverlay .aa-DetachedFormContainer .aa-Form,
+  #quarto-search-results .aa-Panel,
+  #quarto-search-results .aa-Form {
+    border-color: CanvasText;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Hover Effects & Natural Interaction States
+   -------------------------------------------------------------------------- */
+
+/* Navbar Brand & Links */
+#quarto-header .navbar .navbar-brand {
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+#quarto-header .navbar .navbar-brand:hover {
+  color: var(--theme-accent);
+}
+
+#quarto-header .navbar .navbar-nav .nav-link {
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    scale var(--duration-fast) var(--ease-out);
+}
+
+#quarto-header .navbar .navbar-nav .nav-link:hover,
+#quarto-header .navbar .navbar-nav .nav-link:focus-visible {
+  color: var(--theme-accent);
+  background-color: var(--theme-accent-soft);
+  box-shadow: inset 0 -2px 0 var(--theme-accent);
+}
+
+#quarto-header .navbar .navbar-nav .nav-link:active {
+  @media (prefers-reduced-motion: no-preference) {
+    scale: 0.97;
+  }
+}
+
+/* Navbar Tools (Search, Theme Toggle, Mobile Toggler) */
+#quarto-header #quarto-search .aa-DetachedSearchButton,
+#quarto-header .quarto-color-scheme-toggle,
+#quarto-header .navbar .navbar-toggler {
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    scale var(--duration-fast) var(--ease-out);
+}
+
+#quarto-header #quarto-search .aa-DetachedSearchButton:hover,
+#quarto-header .quarto-color-scheme-toggle:hover,
+#quarto-header .navbar .navbar-toggler:hover {
+  color: var(--theme-accent);
+  background-color: var(--theme-bg-hover);
+  border-color: var(--theme-accent-border);
+}
+
+#quarto-header #quarto-search .aa-DetachedSearchButton:active,
+#quarto-header .quarto-color-scheme-toggle:active,
+#quarto-header .navbar .navbar-toggler:active {
+  @media (prefers-reduced-motion: no-preference) {
+    scale: 0.94;
+  }
+}
+
+#quarto-header .quarto-color-scheme-toggle .bi::before {
+  transition: rotate var(--duration-base) var(--ease-out);
+}
+
+#quarto-header .quarto-color-scheme-toggle:hover .bi::before {
+  @media (prefers-reduced-motion: no-preference) {
+    rotate: 18deg;
+  }
+}
+
+/* Post Listing Rows */
+div.quarto-post {
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    border-bottom-color var(--duration-base) var(--ease-out);
+}
+
+div.quarto-post:hover,
+div.quarto-post:focus-within {
+  background-color: var(--theme-bg-subtle);
+  border-bottom-color: var(--theme-accent-border);
+}
+
+div.quarto-post .body h3.listing-title {
+  transition: translate var(--duration-base) var(--ease-out);
+}
+
+div.quarto-post .body h3.listing-title a {
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+div.quarto-post:hover .body h3.listing-title,
+div.quarto-post:focus-within .body h3.listing-title {
+  @media (prefers-reduced-motion: no-preference) {
+    translate: 4px 0;
+  }
+}
+
+div.quarto-post:hover .body h3.listing-title a,
+div.quarto-post:focus-within .body h3.listing-title a {
+  color: var(--theme-accent);
+}
+
+div.quarto-post .thumbnail img {
+  transition: scale var(--duration-base) var(--ease-out);
+}
+
+div.quarto-post:hover .thumbnail img,
+div.quarto-post:focus-within .thumbnail img {
+  @media (prefers-reduced-motion: no-preference) {
+    scale: 1.02;
+  }
+}
+
+/* Category Pills & Margin Sidebar Items */
+div.quarto-post .listing-categories .listing-category,
+.quarto-title-block .quarto-title-banner .quarto-category {
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    translate var(--duration-fast) var(--ease-out),
+    scale var(--duration-fast) var(--ease-out);
+}
+
+div.quarto-post .listing-categories .listing-category:hover,
+.quarto-title-block .quarto-title-banner .quarto-category:hover {
+  background-color: var(--theme-accent-soft);
+  border-color: var(--theme-accent);
+  color: var(--theme-accent);
+
+  @media (prefers-reduced-motion: no-preference) {
+    translate: 0 -1px;
+  }
+}
+
+div.quarto-post .listing-categories .listing-category:active,
+.quarto-title-block .quarto-title-banner .quarto-category:active {
+  @media (prefers-reduced-motion: no-preference) {
+    scale: 0.97;
+  }
+}
+
+#quarto-margin-sidebar .quarto-listing-category .category {
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    translate var(--duration-fast) var(--ease-out);
+}
+
+#quarto-margin-sidebar .quarto-listing-category .category:hover {
+  background-color: var(--theme-bg-subtle);
+  color: var(--theme-accent);
+
+  @media (prefers-reduced-motion: no-preference) {
+    translate: 3px 0;
+  }
+}
+
+/* Article Inline Links & Heading Anchors */
+main.content a:not(.no-external):not(.anchorjs-link):not(.about-link) {
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    text-decoration-color var(--duration-fast) var(--ease-out),
+    text-decoration-thickness var(--duration-fast) var(--ease-out);
+}
+
+main.content a:not(.no-external):not(.anchorjs-link):not(.about-link):hover,
+main.content a:not(.no-external):not(.anchorjs-link):not(.about-link):focus-visible {
+  background-color: var(--theme-accent-soft);
+  color: var(--theme-accent-hover);
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+}
+
+.anchorjs-link {
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    opacity var(--duration-fast) var(--ease-out);
+}
+
+.anchorjs-link:hover,
+.anchorjs-link:focus-visible {
+  color: var(--theme-accent);
+  opacity: 1;
+}
+
+/* Code Copy Button */
+.code-copy-button {
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    opacity var(--duration-fast) var(--ease-out),
+    scale var(--duration-fast) var(--ease-out);
+}
+
+.code-copy-button:hover {
+  background-color: var(--theme-bg-hover);
+  color: var(--theme-accent);
+  opacity: 1;
+}
+
+.code-copy-button:active {
+  @media (prefers-reduced-motion: no-preference) {
+    scale: 0.93;
+  }
+}
+
+/* Tables */
+main.content table.table tbody tr > td {
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+main.content table.table tbody tr:hover > td {
+  background-color: var(--theme-bg-hover);
+}
+
+/* Listing Sort & Filter Controls */
+.listing-actions-group .form-select,
+.listing-actions-group .form-control {
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.listing-actions-group .form-select:hover,
+.listing-actions-group .form-control:hover {
+  border-color: var(--theme-accent);
+}
+
+/* About Page Image & Links */
+.quarto-about-jolla .about-image {
+  transition: box-shadow var(--duration-base) var(--ease-out);
+}
+
+.quarto-about-jolla .about-image:hover {
+  box-shadow: 0 0 0 3px var(--theme-accent-soft);
+}
+
+.quarto-about-jolla .about-link {
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    translate var(--duration-fast) var(--ease-out),
+    scale var(--duration-fast) var(--ease-out);
+}
+
+.quarto-about-jolla .about-link:hover,
+.quarto-about-jolla .about-link:focus-visible {
+  background-color: var(--theme-accent-soft);
+  border-color: var(--theme-accent);
+  color: var(--theme-accent);
+
+  @media (prefers-reduced-motion: no-preference) {
+    translate: 0 -1px;
+  }
+}
+
+.quarto-about-jolla .about-link:active {
+  @media (prefers-reduced-motion: no-preference) {
+    scale: 0.97;
+  }
+}
+
+/* Footer Links */
+footer.footer .nav-footer a {
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    translate var(--duration-fast) var(--ease-out);
+}
+
+footer.footer .nav-footer a:hover,
+footer.footer .nav-footer a:focus-visible {
+  color: var(--theme-accent);
+
+  @media (prefers-reduced-motion: no-preference) {
+    translate: 0 -1px;
+  }
+}
+
+/* Search Overlay Controls & Items */
+.aa-DetachedOverlay .aa-DetachedFormContainer .aa-Form .aa-InputWrapperPrefix .aa-SubmitButton,
+.aa-DetachedOverlay .aa-DetachedFormContainer .aa-Form .aa-InputWrapperSuffix .aa-ClearButton,
+.aa-DetachedOverlay .aa-DetachedFormContainer .aa-Form .aa-InputWrapperSuffix .aa-CopyButton,
+.aa-DetachedOverlay .aa-DetachedCancelButton,
+.aa-DetachedOverlay .aa-DetachedContainer li.aa-Item .search-item,
+#quarto-search-results li.aa-Item .search-item {
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.aa-DetachedOverlay .aa-DetachedFormContainer .aa-Form .aa-InputWrapperPrefix .aa-SubmitButton:hover,
+.aa-DetachedOverlay .aa-DetachedFormContainer .aa-Form .aa-InputWrapperPrefix .aa-SubmitButton:focus-visible,
+.aa-DetachedOverlay .aa-DetachedFormContainer .aa-Form .aa-InputWrapperSuffix .aa-ClearButton:hover,
+.aa-DetachedOverlay .aa-DetachedFormContainer .aa-Form .aa-InputWrapperSuffix .aa-ClearButton:focus-visible,
+.aa-DetachedOverlay .aa-DetachedFormContainer .aa-Form .aa-InputWrapperSuffix .aa-CopyButton:hover,
+.aa-DetachedOverlay .aa-DetachedFormContainer .aa-Form .aa-InputWrapperSuffix .aa-CopyButton:focus-visible {
+  color: var(--theme-accent);
+}
+
+.aa-DetachedOverlay .aa-DetachedCancelButton:hover,
+.aa-DetachedOverlay .aa-DetachedCancelButton:focus-visible {
+  background-color: var(--theme-bg-hover);
+  color: var(--theme-accent);
+  box-shadow: none;
+}
